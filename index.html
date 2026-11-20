@@ -1,0 +1,37 @@
+<title>Toujane, village de pierre</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--night:#0a0e24;--saffron:#e8ab2c;--cream:#f8efde;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--cream);font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif;min-height:100%;
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.bg{position:fixed;inset:0;z-index:-2}
+.bg img{width:100%;height:100%;object-fit:cover}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,36,.55),rgba(10,14,36,.3) 40%,rgba(10,14,36,.9))}
+main{max-width:900px;margin:0 auto;padding-block:clamp(60px,14vh,150px) 60px}
+.z{font-size:2rem;color:var(--saffron)}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:clamp(3.6rem,17vw,11rem);line-height:.9;letter-spacing:.02em;margin:6px 0 18px;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+p{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(1.15rem,2.6vw,1.7rem);max-width:30ch;margin:0 0 10px;color:#fff3dc}
+.ar{font-size:1.6rem;opacity:.8;direction:rtl;margin:0 0 28px;font-style:normal}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+a.b{display:flex;flex-direction:column;text-decoration:none;color:#1c1405;background:var(--saffron);padding:16px 30px;border-radius:16px;min-width:200px;font-weight:600;font-size:1.25rem;transition:transform .2s}
+a.b small{font-weight:400;font-size:.85rem;opacity:.8}
+a.b.o{background:rgba(10,14,36,.6);color:#fff;border:2px solid var(--saffron);backdrop-filter:blur(6px)}
+a.b:hover{transform:translateY(-3px)}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.k{height:26px;margin-top:70px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='52' height='26' viewBox='0 0 52 26'><rect width='52' height='26' fill='%2316224f'/><path d='M13 2 24 13 13 24 2 13Z' fill='%23e8ab2c'/><path d='M13 8 18 13 13 18 8 13Z' fill='%23b4412f'/><path d='M39 2 50 13 39 24 28 13Z' fill='none' stroke='%23f6ecd8' stroke-width='2'/><circle cx='39' cy='13' r='2.5' fill='%23f6ecd8'/></svg>") repeat-x}
+</style>
+<div class="bg"><img src="img/hero.jpg" alt=""></div>
+<main>
+  <div class="z" aria-hidden="true">ⵣ</div>
+  <h1>Toujane</h1>
+  <p class="ar" lang="ar">توجان</p>
+  <p lang="fr">Un village amazigh de pierre, entre eau rare et soleil.</p>
+  <p lang="en">An Amazigh village of stone, between scarce water and sun.</p>
+  <div class="btns">
+    <a class="b" href="fr/index.html" lang="fr" hreflang="fr">Français<small>Entrer dans le village</small></a>
+    <a class="b o" href="en/index.html" lang="en" hreflang="en">English<small>Enter the village</small></a>
+  </div>
+  <div class="k" aria-hidden="true"></div>
+</main>

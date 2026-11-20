@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Energy · Toujane</title><meta name="description" content="Toujane's solar potential and photovoltaic pumping."> <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600&display=swap"><link rel="stylesheet" href="../style.css"><link rel="alternate" hreflang="fr" href="../fr/energie.html"><script src="../app.js"></script><style>body{--edge:#2a1830}</style></head><body id="top" class="pg-energie" data-d0="0.76" data-d1="0.9"><header class="nav"><div class="bar wrap"><a class="brand" href="index.html"><i>ⵣ</i>Toujane</a><nav id="menu" class="menu" aria-label="Site pages"><a href="index.html">Home</a><a href="territoire.html">Territory</a><a href="patrimoine.html">Heritage</a><a href="habitants.html">People</a><a href="eau.html">Water</a><a href="dechets.html">Waste</a><a href="energie.html" aria-current="page">Energy</a><a href="avenir.html">Future</a></nav><div class="tools"><div class="lang" role="group" aria-label="Language / Langue"><a href="../fr/energie.html" lang="fr" hreflang="fr" title="Français">FR</a><span lang="en">EN</span></div><button class="snd" id="snd" type="button" aria-pressed="false" data-off="Soundscape" data-on="Sound: the wind"><span class="t">Soundscape</span></button><button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div></div><div class="track"><b id="trkb"></b><span class="sun" id="sun"></span></div></header><main><section class="phead"><img src="../img/golden.jpg" alt="" ><div class="wrap"><div class="hour">8 pm · The sun sets, it will return</div><h1>Zero renewable energy. Three hundred days of sun.</h1><p>Water pumping could run on sunlight.</p></div></section><section class="ch c6 dark">
+  <div class="wrap">
+    <p class="lead">No renewable energy is produced on site. Yet the south-facing slopes are ideal for photovoltaics. The most critical use of electricity is pumping: when it stops, residents have no water.</p>
+    <div class="scene" id="scene" aria-hidden="true">
+      <div class="orb"></div>
+      <p>South-facing slopes, 300 days of sun.</p>
+      <svg viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 200V120L60 96 120 112 190 70 250 94 330 52 400 86 470 40 560 84 640 60 720 100 800 74V200Z" fill="#241433"/><path d="M0 200V150L90 130 160 142 250 118 340 140 430 112 520 138 610 122 700 144 800 128V200Z" fill="#150c25"/></svg>
+    </div>
+    <div class="pv">
+      <div>
+        <h3>What does it take to run the pump?</h3>
+        <p style="margin-top:12px">Pumping the Dekhilet Toujane flow (4.5 L/s, about 390 m³ a day) takes energy. Vary the total head to be overcome.</p>
+        <div class="ctl"><label for="head">Total pumping head <b id="headV"></b></label><input id="head" type="range" min="100" max="150" step="5" value="125"></div>
+        <p class="note">Formula from the study: E = ρ·g·V·H / η, with an efficiency of 0.5. Peak power: energy divided by (5.5 kWh/m² per day of irradiation × performance ratio 0.75). Area: order of magnitude, about 6 m² per kWp.</p>
+      </div>
+      <div>
+        <div class="out">
+          <div><b id="kwh"></b><span>kWh per day</span></div>
+          <div><b id="kwp"></b><span>kWp of panels</span></div>
+          <div><b id="m2"></b><span>m² approx.</span></div>
+        </div>
+        <p class="note" style="margin-top:16px">Pumping can be concentrated in daylight and the elevated reservoirs already store the water: little or no battery is needed. The same logic applies to Zemarten, where PV would replace the diesel generator. Panels on public buildings and small wind turbines, sited to preserve the village's visual integrity, are complements. Wind speed could reach 10 m/s on exposed ridges, to be confirmed by measurements.</p>
+      </div>
+    </div>
+    <div class="pager"><a class="pp" href="dechets.html" rel="prev"><small>← Previous page</small><b>Waste</b></a><a class="nx" href="avenir.html" rel="next"><small>Next page →</small><b>Future</b></a></div>
+  </div>
+</section>
+<script>
+(function(){
+  function pv(){var H=+$('#head').value,E=1000*9.81*390*H/.5/3.6e6,kwp=E/(5.5*.75);$('#headV').textContent=H+' m';$('#kwh').textContent=fmt(E,0);$('#kwp').textContent=fmt(kwp,0);$('#m2').textContent=fmt(Math.round(kwp*6.3/10)*10,0)}
+  $('#head').addEventListener('input',pv);pv();
+})();
+</script>
+</main><div class="kilim" aria-hidden="true"></div><footer class="site"><div class="wrap"><p>Toujane, towards a sustainable village: water, waste and energy diagnosis of an Amazigh mountain village (south-eastern Tunisia). UNESCO Chair on Water, Waste and Energy for Sustainable Cities (Chaire EDE), INSAT / ENIT-LAMSIN, 2026.</p> © 2026 Toujane.ROUACHED MOHAMED AMINE  All rights reserved.<div class="fl"><a href="../index.html">Français · English</a><a href="#top">↑</a></div></div><div class="social-icons">
+    <a href="https://www.facebook.com/pages/Toujane,%20Qabis,%20Tunisia/108912012462351/" target="_blank">
+        <i class="fa-brands fa-facebook"></i>
+    </a>
+    <a href="https://www.instagram.com/" target="_blank">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=toujane" target="_blank">
+        <i class="fa-brands fa-youtube"></i>
+    </a>
+    <a href="https://www.whatsapp.com/" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <a href="https://www.tiktok.com/search?q=toujane&t=1795139040578" target="_blank">
+        <i class="fa-brands fa-tiktok"></i>
+    </a>
+</div></footer></body></html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Waste · Toujane</title><meta name="description" content="Waste management in Toujane: current circuit, municipal plan and composting."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600&display=swap"> <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="../style.css"><link rel="alternate" hreflang="fr" href="../fr/dechets.html"><script src="../app.js"></script><style>body{--edge:#0f1b3d}</style></head><body id="top" class="pg-dechets" data-d0="0.62" data-d1="0.76"><header class="nav"><div class="bar wrap"><a class="brand" href="index.html"><i>ⵣ</i>Toujane</a><nav id="menu" class="menu" aria-label="Site pages"><a href="index.html">Home</a><a href="territoire.html">Territory</a><a href="patrimoine.html">Heritage</a><a href="habitants.html">People</a><a href="eau.html">Water</a><a href="dechets.html" aria-current="page">Waste</a><a href="energie.html">Energy</a><a href="avenir.html">Future</a></nav><div class="tools"><div class="lang" role="group" aria-label="Language / Langue"><a href="../fr/dechets.html" lang="fr" hreflang="fr" title="Français">FR</a><span lang="en">EN</span></div><button class="snd" id="snd" type="button" aria-pressed="false" data-off="Soundscape" data-on="Sound: the wind"><span class="t">Soundscape</span></button><button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div></div><div class="track"><b id="trkb"></b><span class="sun" id="sun"></span></div></header><main><section class="phead"><img src="../img/mosque.jpg" alt="" ><div class="wrap"><div class="hour">6 pm · The morning truck is far away</div><h1>A daily collection, a challenge ahead.</h1><p>Everything is collected, everything is buried 40 km away. What if we composted?</p></div></section><section class="ch c5 dark">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <p class="lead">Every morning, 12 agents collect door to door across the four sectors, with tractors and two 7 m³ trucks. Everything goes to the landfill 40 km away. Nothing is sorted, nothing is recovered: 100% is buried.</p>
+        <p>Local life is frugal, without overconsumption. But tourism growth could push waste volumes up.</p>
+      </div>
+      <div class="ph wide"><img src="../img/dusk.jpg" alt="The village and minaret in the evening light" data-par loading="lazy"></div>
+    </div>
+
+    <div class="facts" style="margin-top:50px">
+      <div class="fact"><b class="num">15–20</b><span>tonnes a day (volumetric estimate for the delegation)</span></div>
+      <div class="fact"><b class="num" data-count="12" data-dec="0">12</b><span>collection agents</span></div>
+      <div class="fact"><b class="num" data-count="40" data-dec="0">40</b><span>km to the landfill, 80 km round trip</span></div>
+      <div class="fact"><b class="num" data-count="100" data-dec="0">100</b><span>% landfilled</span></div>
+    </div>
+    <div class="truck" aria-hidden="true"><span>🚛</span><em>landfill 40 km away</em></div>
+    <p class="note">The estimated specific production (1.5 to 2.1 kg per inhabitant per day) is two to three times the usual range for developing countries (0.3 to 0.8 kg). It is most likely a volumetric estimate that includes inert and green waste: a weighing campaign is planned.</p>
+
+    <div class="panel">
+      <h3>From today's circuit to the municipal plan</h3>
+      <div class="seg" role="group" aria-label="Circuit" style="margin-top:10px">
+        <button type="button" id="wNow" aria-pressed="true">Today</button>
+        <button type="button" id="wNext" aria-pressed="false">Tomorrow (PCGD)</button>
+      </div>
+      <div class="flow" id="wflow"></div>
+      <h3 style="font-size:1.2rem;margin-top:26px">What if the organic waste were composted?</h3>
+      <p class="s" style="font-size:.95rem;opacity:.85">In the Middle East and North Africa, food and green waste make up about 58% of municipal waste. In Toujane, that share is still to be measured.</p>
+      <div class="ctl"><label for="comp">Share of organic waste composted locally <b id="compV"></b></label><input id="comp" type="range" min="0" max="100" step="5" value="85"></div>
+      <div class="stack" aria-hidden="true"><i class="land" id="stL" style="width:100%"></i><i class="comp" id="stC" style="width:0"></i></div>
+      <p style="margin-top:14px"><span class="big" style="font-size:2.6rem;color:var(--saffron)" id="tons">15–20</span> <span>tonnes a day to haul</span></p>
+      <p class="note">Estimate: current tonnage × (1 − 58% × share composted). The study concludes that local composting would roughly halve the tonnage hauled and supply an amendment to olive and fig orchards. Source separation can lean on the touiza and on the daily collection, a real asset. In the longer term, organic waste and small-livestock manure could feed a small biogas unit.</p>
+    </div>
+    <div class="pager"><a class="pp" href="eau.html" rel="prev"><small>← Previous page</small><b>Water</b></a><a class="nx" href="energie.html" rel="next"><small>Next page →</small><b>Energy</b></a></div>
+  </div>
+</section>
+<script>
+(function(){
+  var flowNow="<div><b>Door to door</b>every morning, 12 agents</div><div class='ar'>→</div><div><b>Tractors and 7 m³ trucks</b>a single stream</div><div class='ar'>→</div><div><b>Landfill 40 km away</b>100% buried</div>";
+  var flowNext="<div><b>Door to door</b>collection kept</div><div class='ar'>→</div><div><b>Transfer centre</b>pre-sorting into 3 streams</div><div class='ar'>→</div><div><b>Organic</b>to compost, for the orchards</div><div><b>Inorganic</b>sorting and recycling</div><div><b>Plastics</b>dedicated stream towards Gabès</div>";
+  var wf=$('#wflow');function waste(n){$('#wNow').setAttribute('aria-pressed',n);$('#wNext').setAttribute('aria-pressed',!n);wf.innerHTML=n?flowNow:flowNext;wf.className='flow'+(n?'':' tomorrow')}
+  $('#wNow').onclick=function(){waste(true)};$('#wNext').onclick=function(){waste(false)};waste(true);
+  var tL="to landfill",tC="compost";
+  function comp(){var c=+$('#comp').value/100,f=1-.58*c;$('#compV').textContent=Math.round(c*100)+(LANG==='fr'?' %':'%');
+    var a=15*f,b=20*f;$('#tons').textContent=c===0?'15–20':fmt(a,1)+'–'+fmt(b,1);
+    $('#stL').style.width=(f*100)+'%';$('#stL').textContent=f>.3?tL+' ('+Math.round(f*100)+(LANG==='fr'?' %':'%')+')':'';
+    $('#stC').style.width=((1-f)*100)+'%';$('#stC').textContent=(1-f)>.15?tC+' ('+Math.round((1-f)*100)+(LANG==='fr'?' %':'%')+')':''}
+  $('#comp').addEventListener('input',comp);comp();
+})();
+</script>
+</main><div class="kilim" aria-hidden="true"></div><footer class="site"><div class="wrap"><p>Toujane, towards a sustainable village: water, waste and energy diagnosis of an Amazigh mountain village (south-eastern Tunisia). UNESCO Chair on Water, Waste and Energy for Sustainable Cities (Chaire EDE), INSAT / ENIT-LAMSIN, 2026.</p> © 2026 Toujane.ROUACHED MOHAMED AMINE  All rights reserved.<div class="fl"><a href="../index.html">Français · English</a><a href="#top">↑</a></div></div><div class="social-icons">
+    <a href="https://www.facebook.com/pages/Toujane,%20Qabis,%20Tunisia/108912012462351/" target="_blank">
+        <i class="fa-brands fa-facebook"></i>
+    </a>
+    <a href="https://www.instagram.com/" target="_blank">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=toujane" target="_blank">
+        <i class="fa-brands fa-youtube"></i>
+    </a>
+    <a href="https://www.whatsapp.com/" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <a href="https://www.tiktok.com/search?q=toujane&t=1795139040578" target="_blank">
+        <i class="fa-brands fa-tiktok"></i>
+    </a>
+</div></footer></body></html>

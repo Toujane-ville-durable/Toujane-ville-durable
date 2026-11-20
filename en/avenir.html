@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Future · Toujane</title><meta name="description" content="A roadmap to make Toujane a sustainable village."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600&display=swap"> <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="../style.css"><link rel="alternate" hreflang="fr" href="../fr/avenir.html"><script src="../app.js"></script><style>body{--edge:#0e1230}</style></head><body id="top" class="pg-avenir" data-d0="0.9" data-d1="1"><header class="nav"><div class="bar wrap"><a class="brand" href="index.html"><i>ⵣ</i>Toujane</a><nav id="menu" class="menu" aria-label="Site pages"><a href="index.html">Home</a><a href="territoire.html">Territory</a><a href="patrimoine.html">Heritage</a><a href="habitants.html">People</a><a href="eau.html">Water</a><a href="dechets.html">Waste</a><a href="energie.html">Energy</a><a href="avenir.html" aria-current="page">Future</a></nav><div class="tools"><div class="lang" role="group" aria-label="Language / Langue"><a href="../fr/avenir.html" lang="fr" hreflang="fr" title="Français">FR</a><span lang="en">EN</span></div><button class="snd" id="snd" type="button" aria-pressed="false" data-off="Soundscape" data-on="Sound: the wind"><span class="t">Soundscape</span></button><button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div></div><div class="track"><b id="trkb"></b><span class="sun" id="sun"></span></div></header><main><section class="phead"><img src="../img/dusk.jpg" alt="" ><div class="wrap"><div class="hour">11 pm · Under the stars, a plan</div><h1>Three resources, one circle.</h1><p>The links between water, waste and energy, and the proposed roadmap.</p></div></section><section class="ch c7 dark">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="lead">Water depends on energy, waste can produce energy and compost, and protecting springs depends on what is done around them. Tap a link.</p>
+    <div class="nexus">
+      <svg viewBox="0 0 400 360" role="img" aria-label="Triangle linking water, waste and energy">
+        <line class="edge" id="e0" x1="200" y1="60" x2="70" y2="290"/>
+        <line class="edge" id="e1" x1="200" y1="60" x2="330" y2="290"/>
+        <line class="edge" id="e2" x1="70" y1="290" x2="330" y2="290"/>
+        <g><circle cx="200" cy="60" r="44" fill="#2d77c4"/><text x="200" y="66">Water</text></g>
+        <g><circle cx="70" cy="290" r="48" fill="#7a5340"/><text x="70" y="296">Waste</text></g>
+        <g><circle cx="330" cy="290" r="48" fill="#c98a12"/><text x="330" y="296">Energy</text></g>
+      </svg>
+      <div class="links" id="links">
+        <button type="button" data-e="0" aria-pressed="false"><b>Water ↔ Waste</b><span>Protecting springs depends on sanitation, livestock and waste practices around the catchment points. Filters and protection perimeters address the faecal contamination found everywhere.</span></button>
+        <button type="button" data-e="1" aria-pressed="false"><b>Water ↔ Energy</b><span>Pumping is the first consumer of electricity. An upstream failure cuts the water for 10 to 15 days. Solar combined with water storage replaces electricity storage.</span></button>
+        <button type="button" data-e="2" aria-pressed="false"><b>Waste ↔ Energy</b><span>The organic fraction, with small-livestock manure, can feed a small biogas unit. The rest becomes compost for the orchards.</span></button>
+      </div>
+    </div>
+
+    <h2 style="margin-top:90px;font-size:clamp(1.8rem,4vw,2.8rem)">The proposed actions</h2>
+    <div class="opts" id="filters" role="group" aria-label="Filter by pillar" style="margin-bottom:22px"></div>
+    <div class="cards" id="cards"></div>
+    <p class="note">Costs in thousand Tunisian dinars (kTND), orders of magnitude for feasibility screening. The bar places the range on a scale of 0 to 700 kTND.</p>
+
+    <div class="sw">
+      <div class="a"><h3>Strengths</h3><ul><li>Bioclimatic architecture: thick walls, natural thermal regulation</li><li>A well-organised daily collection</li><li>Strong solar potential: ideal slope exposure</li><li>Community solidarity: touiza, campaigns against thirst</li></ul></div>
+      <div class="f"><h3>Fragilities</h3><ul><li>Water stress: no local source, outages of 10 to 15 days</li><li>Electricity dependence: all pumping relies on the grid</li><li>Rural exodus: young people and artisans leaving</li><li>Tourism pressure: waste volumes expected to rise</li></ul></div>
+    </div>
+
+    <div class="end">
+      <img src="../img/dome.jpg" alt="A glass-and-wood dome frame open to the plain" loading="lazy">
+      <div class="in">
+        <div class="hour">6 am · Tomorrow, at dawn</div>
+        <h2>A living laboratory of sustainability.</h2>
+        <p class="lead" style="margin-top:22px;color:#fff3dc">Toujane is not yet a sustainable village. But its foundations are solid, and its problems are tractable. A model for arid villages across North Africa.</p>
+        <div class="four">
+          <div><b>Secure the water</b><span>Protect springs, boreholes, Y-shaped network</span></div>
+          <div><b>Power it cleanly</b><span>Solar for autonomous pumping</span></div>
+          <div><b>Value the waste</b><span>Source sorting and compost</span></div>
+          <div><b>Protect the heritage</b><span>Ecotourism and restoration of the built heritage</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="credits">
+      <p><strong>Sources.</strong> Ben Rhouma Y., El Abed N., Rouached M. A., « Toujene, towards a sustainable village: water, waste and energy diagnosis of an Amazigh mountain village (south-eastern Tunisia) », under the supervision of Pr. Nihel Ben Amar, UNESCO Chair on Water, Waste and Energy for Sustainable Cities (Chaire EDE), INSAT / ENIT-LAMSIN, 2026. Presentation "Toujène, vers une ville durable", Personal and Professional Project, INSAT, industrial chemistry, 2025-2026.</p>
+      <p><strong>Project team.</strong> Yesser Ben Rhouma, Nermine El Abed, Meriam Warteni, Emna Limem, Sabrine Gharsalli. Supervision: Pr. Nihel Ben Amar.</p>
+      <p>Field data: mission of 25 March 2026 (mayor of Dekhilet Toujane, SONEDE); GreenLab (Tunis) water analyses, samples of 27 March 2026, a dry-season snapshot. The team thanks Mrs Fatma Ellouze and Mrs Cyrine Khedher, the mayor, the SONEDE representative and the GreenLab laboratory.</p>
+    </div>
+    <div class="pager"><a class="pp" href="energie.html" rel="prev"><small>← Previous page</small><b>Energy</b></a></div>
+  </div>
+</section>
+<script>
+(function(){
+  /* liens eau / déchets / énergie */
+  var btns=$$('#links button');
+  btns.forEach(function(b){b.onclick=function(){var open=b.getAttribute('aria-pressed')!=='true';btns.forEach(function(x){x.setAttribute('aria-pressed','false')});$$('.edge').forEach(function(e){e.classList.remove('on')});if(open){b.setAttribute('aria-pressed','true');$('#e'+b.dataset.e).classList.add('on')}}});
+  btns[0].click();
+
+  /* feuille de route : pilier, action, effet, horizon, coût min, coût max, acteurs */
+  var lab={eau:"Water",dechets:"Waste",energie:"Energy",patrimoine:"Heritage"};
+  var R=[
+   ['eau',"Protection perimeters, fencing and covers at springs; systematic chlorination; household filtration and UV.","Removes the faecal risk from A1 sources","Short term",15,30,"SONEDE, CRDA Gabès, GDA local"],
+   ['eau',"First-flush diverters, cleaning and sealing of majels; majel water reserved for non-potable uses.","Safer rainwater, less mineralised stored water","Short term",.5,1.5,"Households, municipality, local NGOs (per household)"],
+   ['eau',"Y-configuration doubling of the network (branches to Techrin and Toujane), seasonal monitoring.","Removes the single point of failure","Medium term",400,700,"SONEDE, Ministry of Agriculture"],
+   ['dechets',"Weighing campaign and transfer centre with source sorting (PCGD).","Reliable data, less landfill","Short to medium term",80,150,"Municipality, ANGED"],
+   ['dechets',"Community composting of organics for orchards.","About 50% less tonnage hauled","Medium term",30,60,"Municipality, agricultural associations (touiza)"],
+   ['energie',"Solar pumping (50–80 kWp) for Dekhilet Toujane; PV replacing the Zemarten diesel generator.","Supply continuity, lower cost and CO₂","Medium term",180,280,"SONEDE, ANME, CRDA Gabès"],
+   ['energie',"Biogas from organic waste and manure; PV on public buildings.","Local energy, circular loop","Long term",120,250,"ANME, municipality, private operators"],
+   ['patrimoine',"Ecotourism on the 50 km route, drystone conservation, training of young artisans, diaspora investment.","Jobs that slow the exodus","Continuous",50,150,"Municipality, ONTT, INP, diaspora, NGOs"]
+  ];
+  var cardsEl=$('#cards');
+  R.forEach(function(r){var d=document.createElement('div');d.className='rc';d.dataset.p=r[0];
+    var lo=fmt(r[4],r[4]<5?1:0),hi=fmt(r[5],r[5]<5?1:0),to=LANG==='fr'?' à ':' to ';
+    d.innerHTML='<div class="tags"><span class="t-'+r[0]+'">'+lab[r[0]]+'</span><span class="t-h">'+r[3]+'</span></div><h3>'+r[1]+'</h3><div>'+r[2]+'</div><div><div class="cost" title="'+lo+to+hi+' kTND"><i style="left:'+(r[4]/700*100)+'%;width:'+Math.max(2,(r[5]-r[4])/700*100)+'%"></i></div><div class="num" style="margin-top:6px;font-weight:600">'+lo+to+hi+' kTND</div></div><div class="ac">'+r[6]+'</div>';
+    cardsEl.appendChild(d)});
+  var fl=$('#filters');
+  [['tous',"All"]].concat(Object.keys(lab).map(function(k){return [k,lab[k]]})).forEach(function(f,i){var b=document.createElement('button');b.type='button';b.textContent=f[1];b.setAttribute('aria-pressed',i===0);b.onclick=function(){$$('button',fl).forEach(function(x){x.setAttribute('aria-pressed',x===b)});$$('.rc').forEach(function(c){c.hidden=f[0]!=='tous'&&c.dataset.p!==f[0]})};fl.appendChild(b)});
+})();
+</script>
+</main><div class="kilim" aria-hidden="true"></div><footer class="site"><div class="wrap"><p>Toujane, towards a sustainable village: water, waste and energy diagnosis of an Amazigh mountain village (south-eastern Tunisia). UNESCO Chair on Water, Waste and Energy for Sustainable Cities (Chaire EDE), INSAT / ENIT-LAMSIN, 2026.</p> © 2026 Toujane.ROUACHED MOHAMED AMINE  All rights reserved.<div class="fl"><a href="../index.html">Français · English</a><a href="#top">↑</a></div></div><div class="social-icons">
+    <a href="https://www.facebook.com/pages/Toujane,%20Qabis,%20Tunisia/108912012462351/" target="_blank">
+        <i class="fa-brands fa-facebook"></i>
+    </a>
+    <a href="https://www.instagram.com/" target="_blank">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=toujane" target="_blank">
+        <i class="fa-brands fa-youtube"></i>
+    </a>
+    <a href="https://www.whatsapp.com/" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <a href="https://www.tiktok.com/search?q=toujane&t=1795139040578" target="_blank">
+        <i class="fa-brands fa-tiktok"></i>
+    </a>
+</div></footer></body></html>

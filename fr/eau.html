@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Eau · Toujane</title><meta name="description" content="L'approvisionnement en eau de Toujane : réseau, majel, analyses."> <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600&display=swap"><link rel="stylesheet" href="../style.css"><link rel="alternate" hreflang="en" href="../en/eau.html"><script src="../app.js"></script><style>body{--edge:#14224f}</style></head><body id="top" class="pg-eau" data-d0="0.45" data-d1="0.62"><header class="nav"><div class="bar wrap"><a class="brand" href="index.html"><i>ⵣ</i>Toujane</a><nav id="menu" class="menu" aria-label="Pages du site"><a href="index.html">Accueil</a><a href="territoire.html">Territoire</a><a href="patrimoine.html">Patrimoine</a><a href="habitants.html">Habitants</a><a href="eau.html" aria-current="page">Eau</a><a href="dechets.html">Déchets</a><a href="energie.html">Énergie</a><a href="avenir.html">Avenir</a></nav><div class="tools"><div class="lang" role="group" aria-label="Language / Langue"><span lang="fr">FR</span><a href="../en/eau.html" lang="en" hreflang="en" title="English">EN</a></div><button class="snd" id="snd" type="button" aria-pressed="false" data-off="Ambiance sonore" data-on="Ambiance : le vent"><span class="t">Ambiance sonore</span></button><button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div></div><div class="track"><b id="trkb"></b><span class="sun" id="sun"></span></div></header><main><section class="phead"><img src="../img/village.jpg" alt="" ><div class="wrap"><div class="hour">15 h · La quête de l'eau</div><h1>Presque pas d'eau ici. Elle vient de loin, par un seul fil.</h1><p>Un réseau en cascade de 21 km, trois sources analysées en laboratoire.</p></div></section><section class="ch c4 dark">
+  <div class="wrap">
+    <p class="lead">Aucune recharge locale significative. L'eau de Toujane arrive en cascade, sur environ 21 km, par des pompes électriques. Le problème n'est pas le volume : un abonné consomme environ 320 L par jour. Le problème, c'est la fiabilité.</p>
+
+    <div class="panel" id="sim">
+      <h3>Couper le courant</h3>
+      <p class="s">Touchez une étape pour y provoquer une panne d'électricité et voyez qui se retrouve à sec.</p>
+      <div class="cascade" id="cascade"></div>
+      <div class="cuts"><button class="btn fill" id="cutBtn" type="button">Simuler une panne en amont</button><button class="btn" id="fixBtn" type="button">Rétablir le courant</button></div>
+      <div class="status">
+        <div class="tank" aria-hidden="true"><i id="tankI"></i></div>
+        <div class="days" id="days" aria-live="polite"></div>
+      </div>
+      <p class="note">Quatre modes d'approvisionnement coexistent : raccordement SONEDE direct, SONEDE via une association locale, chaîne d'associations, et source naturelle avec majel.</p>
+    </div>
+
+    <div class="panel">
+      <h3>Le majel : la citerne de chaque famille</h3>
+      <p class="s">Le majel est une citerne enterrée qui recueille l'eau de pluie des toits. Réglez le toit et la pluie de l'année.</p>
+      <div class="calc">
+        <div>
+          <div class="ctl"><label for="roof">Surface du toit <b id="roofV"></b></label><input id="roof" type="range" min="20" max="300" step="10" value="100"></div>
+          <div class="ctl"><label for="rain">Pluie annuelle <b id="rainV"></b></label><input id="rain" type="range" min="100" max="300" step="5" value="175"></div>
+          <div class="ctl"><label for="ppl">Personnes dans la famille <b id="pplV"></b></label><input id="ppl" type="range" min="1" max="10" step="1" value="5"></div>
+          <p class="note">Calcul de l'étude : volume = coefficient de ruissellement (0,8) × surface × pluie. Le chiffre de 150 à 200 mm par an est typique de la steppe aride.</p>
+        </div>
+        <div>
+          <div class="big"><span id="vol"></span><small>m³ par an</small></div>
+          <div class="big" style="font-size:clamp(2rem,5vw,3.4rem);margin-top:10px"><span id="lpd"></span><small>litres par personne et par jour</small></div>
+          <div class="cmp">
+            <div><span>Le majel</span><i id="cmpM" style="width:0"></i></div>
+            <div class="net"><span>Le réseau (320 L)</span><i id="cmpN" style="width:100%"></i></div>
+          </div>
+          <p class="note">Le majel complète le réseau pour boire et cuisiner. Il ne le remplace pas.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Ce qu'il y a dans l'eau</h3>
+      <p class="s">Trois échantillons prélevés le 27 mars 2026 et analysés par un laboratoire accrédité : la source, l'eau de pluie et le majel. Choisissez un paramètre.</p>
+      <div class="opts" id="opts" role="group" aria-label="Paramètre"></div>
+      <div class="bars" id="bars"></div>
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+      <h3 style="margin-top:34px;font-size:1.25rem">Les microbes</h3>
+      <p class="s">La norme tunisienne d'eau potable (NT 09.14) exige zéro coliforme, zéro <i>E. coli</i>, zéro entérocoque, zéro spore de <i>Clostridium</i>.</p>
+      <div class="micro">
+        <div><b>Source</b><ul><li><i>E. coli</i> : 42 CFU/100 mL</li><li>Coliformes : 710</li><li>Entérocoques : 150</li></ul><span class="cl">Classe A1</span></div>
+        <div><b>Eau de pluie</b><ul><li><i>E. coli</i> : présent (&lt; 3)</li><li>Coliformes : 500</li><li>Spores : 260</li></ul><span class="cl">Classe A1</span></div>
+        <div><b>Majel</b><ul><li><i>E. coli</i> : 140 CFU/100 mL</li><li>Coliformes : 2 500</li><li>Entérocoques : 220</li></ul><span class="cl" style="background:#f1893a">Classe A2</span></div>
+      </div>
+      <p class="note">Aucune des trois n'est potable en l'état. Toutes se traitent par des procédés simples : filtration puis désinfection. La source est saine au plan minéral : le problème vient de sa protection, pas de la ressource. Ces résultats sont un instantané de saison sèche.</p>
+    </div>
+
+    <div class="panel">
+      <h3>Secteur par secteur</h3>
+      <div class="sectors">
+        <div><b>Dekhilet Toujane</b><em>1 200 abonnés</em><br>4 à 4,5 L/s, salinité 2 g/L. Cascade et pannes répétées (10 à 15 jours).</div>
+        <div><b>Zemarten</b><em>300 abonnés</em><br>Forage autonome de 5 L/s, 1,2 g/L. Dépend d'un groupe électrogène diesel.</div>
+        <div><b>Aïn Tounine</b><em>300 abonnés + 2 associations</em><br>Forage de Nouvelle Matmata, 3 L/s, par gravité. Certaines maisons ne sont pas raccordées.</div>
+        <div><b>Toujane village</b><em>162 familles</em><br>Associations locales et citernes d'appoint. Un camion-citerne pour une famille de 5 dure environ 15 jours.</div>
+      </div>
+      <h3 style="margin-top:34px;font-size:1.25rem">Et dans le monde ?</h3>
+      <div class="rare" role="img" aria-label="97 % de l'eau est salée, 3 % douce, moins de 1 % accessible"><i style="width:97%;background:#2d77c4"></i><i style="width:2%;background:#6cc3ee"></i><i style="width:1%;background:#e8ab2c"></i></div>
+      <p class="cap" style="margin:0">97 % de l'eau de la planète est salée ; 3 % est douce ; moins de 1 % est réellement accessible. À Toujane, sans source locale, cette rareté est une réalité quotidienne.</p>
+    </div>
+    <div class="pager"><a class="pp" href="habitants.html" rel="prev"><small>← Page précédente</small><b>Habitants</b></a><a class="nx" href="dechets.html" rel="next"><small>Page suivante →</small><b>Déchets</b></a></div>
+  </div>
+</section>
+<script>
+(function(){
+  /* cascade */
+  var T={fail:"panne",ok:"Le réseau fonctionne.",okS:"Une panne en amont coupe le village pendant 10 à 15 jours.",
+    start:"Panne ! Le village a encore de l'eau.",drain:"Les réservoirs se vident.",
+    long:"Une panne en amont peut durer 10 à 15 jours. Chaque étape suivante dépend de la précédente.",
+    dayN:function(n){return LANG==='fr'?'Jour '+n+' sans eau':'Day '+n+' without water'}};
+  var nodes=[["Réservoir Lehmeyda","Mareth"],["Réservoir Mazraâ Ben Slama",""],["Réservoir Remthia","avec pompage"],["Station Tbagua","Médenine"],["Dekhilet Toujane","zones basses par gravité, hautes par pompage"]];
+  var cas=$('#cascade'),fail=null,timer=null,day=0;
+  nodes.forEach(function(n,i){var b=document.createElement('button');b.type='button';b.className='node'+(i===4?' last':'');b.setAttribute('data-fail',T.fail);b.innerHTML='<b>'+n[0]+'</b><small>'+n[1]+'</small>';b.onclick=function(){setFail(i)};cas.appendChild(b);if(i<4){var p=document.createElement('div');p.className='pipe';cas.appendChild(p)}});
+  var nEls=$$('.node',cas),pEls=$$('.pipe',cas),tankI=$('#tankI'),daysEl=$('#days');
+  function paint(){nEls.forEach(function(n,i){n.classList.toggle('dry',fail!==null&&i>fail);n.classList.toggle('fail',fail===i)});pEls.forEach(function(p,i){p.classList.toggle('dry',fail!==null&&i>=fail)})}
+  function upd(){tankI.style.height=Math.max(0,100-day/15*100)+'%';
+    daysEl.innerHTML=day===0?T.start+'<small>'+T.drain+'</small>':T.dayN(day)+'<small>'+(day>=15?T.long:T.drain)+'</small>'}
+  function setFail(i){fail=i;day=0;clearInterval(timer);paint();upd();timer=setInterval(function(){day++;upd();if(day>=15)clearInterval(timer)},420)}
+  function fix(){fail=null;clearInterval(timer);day=0;paint();tankI.style.height='100%';daysEl.innerHTML=T.ok+'<small>'+T.okS+'</small>'}
+  $('#cutBtn').onclick=function(){setFail(2)};$('#fixBtn').onclick=fix;fix();
+
+  /* majel */
+  function majel(){var A=+$('#roof').value,Pn=+$('#rain').value,N=+$('#ppl').value,V=.8*A*Pn/1000,L=V*1000/365/N;
+    $('#roofV').textContent=A+' m²';$('#rainV').textContent=Pn+' mm';$('#pplV').textContent=N;$('#vol').textContent=fmt(V,1);$('#lpd').textContent=fmt(L,1);$('#cmpM').style.width=Math.max(1,L/320*100)+'%'}
+  ['roof','rain','ppl'].forEach(function(id){$('#'+id).addEventListener('input',majel)});majel();
+
+  /* qualité de l'eau */
+  var P=[
+   {k:"Conductivité",u:'µS/cm',v:[970,191,2850],l:2500,n:"Le majel dépasse la limite. L'eau de pluie est sous la référence basse de 300 µS/cm : peu minéralisée, donc agressive pour les tuyaux."},
+   {k:"Résidu sec",u:'mg/L',v:[640,149,2290],l:2000,n:"Le majel dépasse la limite. La source (640 mg/L) est jugée « correcte » au goût."},
+   {k:"Sulfates",u:'mg/L',v:[110,31,960],l:500,n:"Les sulfates du majel viennent probablement des gisements de gypse locaux, dissous lors du long séjour de l'eau dans la citerne."},
+   {k:"Sodium",u:'mg/L',v:[72,6.3,205],l:200,n:"Le majel est juste au-dessus de la limite."},
+   {k:"Chlorures",u:'mg/L',v:[140,7.2,400],l:500,n:"Sous la limite tunisienne, mais le majel dépasse le seuil de goût de l'OMS (250 mg/L)."},
+   {k:"Calcium",u:'mg/L',v:[80.4,25.2,261],l:200,n:"Le majel dépasse la limite."},
+   {k:"Magnésium",u:'mg/L',v:[30.8,2.9,142],l:100,n:"Le majel dépasse la limite."},
+   {k:"Dureté",u:'°f',v:[32.8,7.49,124],l:90,n:"Le majel est très dur. Au total, il dépasse sept valeurs de référence."},
+   {k:"Nitrates",u:'mg/L',v:[8,2,36],l:45,n:"Le majel (36 mg/L, 80 % de la limite) est le plus élevé : un apport organique depuis le bassin versant est possible."},
+   {k:"Turbidité",u:'NTU',v:[.74,30,1.9],l:3,n:"L'eau de pluie est dix fois au-dessus de la limite : elle lave la poussière calcaire et gypseuse des toits. Un dispositif de premier lavage règle une grande partie du problème."}
+  ],names=["Source","Pluie","Majel"],sel=0,
+  Tq={limit:"limite",over:function(l,u,o){return LANG==='fr'?'Dépasse la limite NT 09.14 ('+l+' '+u+') : '+o+'. ':'Exceeds the NT 09.14 limit ('+l+' '+u+'): '+o+'. '},
+      ok:function(l,u){return LANG==='fr'?'Les trois sources respectent la limite NT 09.14 ('+l+' '+u+'). ':'All three sources meet the NT 09.14 limit ('+l+' '+u+'). '}};
+  var optsEl=$('#opts'),barsEl=$('#bars');
+  P.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.textContent=p.k;b.setAttribute('aria-pressed',i===0);b.onclick=function(){sel=i;$$('button',optsEl).forEach(function(x,j){x.setAttribute('aria-pressed',j===i)});drawBars()};optsEl.appendChild(b)});
+  for(var j=0;j<3;j++){var r=document.createElement('div');r.className='brow';r.innerHTML='<span>'+names[j]+'</span><div class="trk"><i></i><u data-l="'+Tq.limit+'"></u></div><output></output>';barsEl.appendChild(r)}
+  function drawBars(){var p=P[sel],max=Math.max.apply(null,p.v.concat([p.l]))*1.15,over=[];
+    $$('.brow',barsEl).forEach(function(r,j){var v=p.v[j],i=$('i',r),u=$('u',r);i.style.width=(v/max*100)+'%';i.className=v>p.l?'over':'';u.style.left=(p.l/max*100)+'%';
+      var dec=v<1?2:(v<10?1:(p.u==='°f'?1:0));$('output',r).textContent=fmt(v,dec).replace(/[.,]0$/,'')+' '+p.u;if(v>p.l)over.push(names[j])});
+    $('#verdict').textContent=(over.length?Tq.over(fmt(p.l),p.u,over.join(', ')):Tq.ok(fmt(p.l),p.u))+p.n}
+  drawBars();
+})();
+</script>
+</main><div class="kilim" aria-hidden="true"></div><footer class="site"><div class="wrap"><p>Toujane, vers un village durable : diagnostic eau, déchets et énergie d'un village amazigh de montagne (sud-est tunisien). Chaire UNESCO Eau, Déchets, Énergie pour les villes durables (Chaire EDE), INSAT / ENIT-LAMSIN, 2026.</p>© 2026 Toujane.ROUACHED MOHAMED AMINE  Tous droits réservés.<div class="fl"><a href="../index.html">Français · English</a><a href="#top">↑</a></div></div><div class="social-icons">
+    <a href="https://www.facebook.com/pages/Toujane,%20Qabis,%20Tunisia/108912012462351/" target="_blank">
+        <i class="fa-brands fa-facebook"></i>
+    </a>
+    <a href="https://www.instagram.com/" target="_blank">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=toujane" target="_blank">
+        <i class="fa-brands fa-youtube"></i>
+    </a>
+    <a href="https://www.whatsapp.com/" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <a href="https://www.tiktok.com/search?q=toujane&t=1795139040578" target="_blank">
+        <i class="fa-brands fa-tiktok"></i>
+    </a>
+</div></footer></body></html>

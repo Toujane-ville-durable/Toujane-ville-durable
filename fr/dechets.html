@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Déchets · Toujane</title><meta name="description" content="Gestion des déchets à Toujane : circuit actuel, plan communal, compostage."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600&display=swap"> <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="../style.css"><link rel="alternate" hreflang="en" href="../en/dechets.html"><script src="../app.js"></script><style>body{--edge:#0f1b3d}</style></head><body id="top" class="pg-dechets" data-d0="0.62" data-d1="0.76"><header class="nav"><div class="bar wrap"><a class="brand" href="index.html"><i>ⵣ</i>Toujane</a><nav id="menu" class="menu" aria-label="Pages du site"><a href="index.html">Accueil</a><a href="territoire.html">Territoire</a><a href="patrimoine.html">Patrimoine</a><a href="habitants.html">Habitants</a><a href="eau.html">Eau</a><a href="dechets.html" aria-current="page">Déchets</a><a href="energie.html">Énergie</a><a href="avenir.html">Avenir</a></nav><div class="tools"><div class="lang" role="group" aria-label="Language / Langue"><span lang="fr">FR</span><a href="../en/dechets.html" lang="en" hreflang="en" title="English">EN</a></div><button class="snd" id="snd" type="button" aria-pressed="false" data-off="Ambiance sonore" data-on="Ambiance : le vent"><span class="t">Ambiance sonore</span></button><button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div></div><div class="track"><b id="trkb"></b><span class="sun" id="sun"></span></div></header><main><section class="phead"><img src="../img/mosque.jpg" alt="" ><div class="wrap"><div class="hour">18 h · Le camion du matin est loin</div><h1>Une collecte quotidienne, un défi à venir.</h1><p>Tout est collecté, tout est enfoui à 40 km. Et si on compostait ?</p></div></section><section class="ch c5 dark">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <p class="lead">Chaque matin, 12 agents font du porte-à-porte sur les quatre secteurs, avec des tracteurs et deux camions de 7 m³. Tout part à la décharge, à 40 km. Rien n'est trié, rien n'est valorisé : 100 % est enfoui.</p>
+        <p>La vie locale est sobre, sans surconsommation. Mais le développement du tourisme pourrait faire monter le volume de déchets.</p>
+      </div>
+      <div class="ph wide"><img src="../img/dusk.jpg" alt="Le village et le minaret dans la lumière du soir" data-par loading="lazy"></div>
+    </div>
+
+    <div class="facts" style="margin-top:50px">
+      <div class="fact"><b class="num">15–20</b><span>tonnes par jour (estimation volumétrique de la délégation)</span></div>
+      <div class="fact"><b class="num" data-count="12" data-dec="0">12</b><span>agents de collecte</span></div>
+      <div class="fact"><b class="num" data-count="40" data-dec="0">40</b><span>km jusqu'à la décharge, 80 km aller-retour</span></div>
+      <div class="fact"><b class="num" data-count="100" data-dec="0">100</b><span>% mis en décharge</span></div>
+    </div>
+    <div class="truck" aria-hidden="true"><span>🚛</span><em>décharge à 40 km</em></div>
+    <p class="note">La production spécifique estimée (1,5 à 2,1 kg par habitant et par jour) est deux à trois fois la fourchette habituelle des pays en développement (0,3 à 0,8 kg). Le chiffre est sans doute une estimation en volume qui inclut les inertes et les déchets verts : une campagne de pesée est prévue.</p>
+
+    <div class="panel">
+      <h3>Du circuit actuel au plan communal</h3>
+      <div class="seg" role="group" aria-label="Circuit" style="margin-top:10px">
+        <button type="button" id="wNow" aria-pressed="true">Aujourd'hui</button>
+        <button type="button" id="wNext" aria-pressed="false">Demain (PCGD)</button>
+      </div>
+      <div class="flow" id="wflow"></div>
+      <h3 style="font-size:1.2rem;margin-top:26px">Et si on compostait l'organique ?</h3>
+      <p class="s" style="font-size:.95rem;opacity:.85">Au Moyen-Orient et en Afrique du Nord, les déchets alimentaires et verts représentent environ 58 % des déchets municipaux. À Toujane, cette part reste à mesurer.</p>
+      <div class="ctl"><label for="comp">Part de l'organique compostée sur place <b id="compV"></b></label><input id="comp" type="range" min="0" max="100" step="5" value="85"></div>
+      <div class="stack" aria-hidden="true"><i class="land" id="stL" style="width:100%"></i><i class="comp" id="stC" style="width:0"></i></div>
+      <p style="margin-top:14px"><span class="big" style="font-size:2.6rem;color:var(--saffron)" id="tons">15–20</span> <span>tonnes par jour à transporter</span></p>
+      <p class="note">Estimation : tonnage actuel × (1 − 58 % × part compostée). L'étude retient qu'un compostage local diviserait à peu près par deux le tonnage évacué et fournirait un amendement aux vergers d'oliviers et de figuiers. Le tri à la source s'appuie sur la touiza et sur la collecte quotidienne, un vrai atout. À plus long terme, l'organique et le fumier du petit bétail pourraient alimenter une petite unité de biogaz.</p>
+    </div>
+    <div class="pager"><a class="pp" href="eau.html" rel="prev"><small>← Page précédente</small><b>Eau</b></a><a class="nx" href="energie.html" rel="next"><small>Page suivante →</small><b>Énergie</b></a></div>
+  </div>
+</section>
+<script>
+(function(){
+  var flowNow="<div><b>Porte-à-porte</b>chaque matin, 12 agents</div><div class='ar'>→</div><div><b>Tracteurs et camions de 7 m³</b>un seul flux</div><div class='ar'>→</div><div><b>Décharge à 40 km</b>100 % enfoui</div>";
+  var flowNext="<div><b>Porte-à-porte</b>collecte conservée</div><div class='ar'>→</div><div><b>Centre de transfert</b>pré-tri en 3 catégories</div><div class='ar'>→</div><div><b>Organique</b>vers le compost, pour les vergers</div><div><b>Inorganique</b>tri et recyclage</div><div><b>Plastiques</b>filière dédiée vers Gabès</div>";
+  var wf=$('#wflow');function waste(n){$('#wNow').setAttribute('aria-pressed',n);$('#wNext').setAttribute('aria-pressed',!n);wf.innerHTML=n?flowNow:flowNext;wf.className='flow'+(n?'':' tomorrow')}
+  $('#wNow').onclick=function(){waste(true)};$('#wNext').onclick=function(){waste(false)};waste(true);
+  var tL="vers la décharge",tC="compost";
+  function comp(){var c=+$('#comp').value/100,f=1-.58*c;$('#compV').textContent=Math.round(c*100)+(LANG==='fr'?' %':'%');
+    var a=15*f,b=20*f;$('#tons').textContent=c===0?'15–20':fmt(a,1)+'–'+fmt(b,1);
+    $('#stL').style.width=(f*100)+'%';$('#stL').textContent=f>.3?tL+' ('+Math.round(f*100)+(LANG==='fr'?' %':'%')+')':'';
+    $('#stC').style.width=((1-f)*100)+'%';$('#stC').textContent=(1-f)>.15?tC+' ('+Math.round((1-f)*100)+(LANG==='fr'?' %':'%')+')':''}
+  $('#comp').addEventListener('input',comp);comp();
+})();
+</script>
+</main><div class="kilim" aria-hidden="true"></div><footer class="site"><div class="wrap"><p>Toujane, vers un village durable : diagnostic eau, déchets et énergie d'un village amazigh de montagne (sud-est tunisien). Chaire UNESCO Eau, Déchets, Énergie pour les villes durables (Chaire EDE), INSAT / ENIT-LAMSIN, 2026.</p><p>Photographies : les auteurs. Les simulations reprennent les formules de l'étude et donnent des ordres de grandeur.</p>© 2026 Toujane.ROUACHED MOHAMED AMINE  Tous droits réservés.<div class="fl"><a href="../index.html">Français · English</a><a href="#top">↑</a></div></div><div class="social-icons">
+    <a href="https://www.facebook.com/pages/Toujane,%20Qabis,%20Tunisia/108912012462351/" target="_blank">
+        <i class="fa-brands fa-facebook"></i>
+    </a>
+    <a href="https://www.instagram.com/" target="_blank">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=toujane" target="_blank">
+        <i class="fa-brands fa-youtube"></i>
+    </a>
+    <a href="https://www.whatsapp.com/" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <a href="https://www.tiktok.com/search?q=toujane&t=1795139040578" target="_blank">
+        <i class="fa-brands fa-tiktok"></i>
+    </a>
+</div></footer></body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Énergie · Toujane</title><meta name="description" content="Le potentiel solaire de Toujane et le pompage photovoltaïque."> <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600&display=swap"><link rel="stylesheet" href="../style.css"><link rel="alternate" hreflang="en" href="../en/energie.html"><script src="../app.js"></script><style>body{--edge:#2a1830}</style></head><body id="top" class="pg-energie" data-d0="0.76" data-d1="0.9"><header class="nav"><div class="bar wrap"><a class="brand" href="index.html"><i>ⵣ</i>Toujane</a><nav id="menu" class="menu" aria-label="Pages du site"><a href="index.html">Accueil</a><a href="territoire.html">Territoire</a><a href="patrimoine.html">Patrimoine</a><a href="habitants.html">Habitants</a><a href="eau.html">Eau</a><a href="dechets.html">Déchets</a><a href="energie.html" aria-current="page">Énergie</a><a href="avenir.html">Avenir</a></nav><div class="tools"><div class="lang" role="group" aria-label="Language / Langue"><span lang="fr">FR</span><a href="../en/energie.html" lang="en" hreflang="en" title="English">EN</a></div><button class="snd" id="snd" type="button" aria-pressed="false" data-off="Ambiance sonore" data-on="Ambiance : le vent"><span class="t">Ambiance sonore</span></button><button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div></div><div class="track"><b id="trkb"></b><span class="sun" id="sun"></span></div></header><main><section class="phead"><img src="../img/golden.jpg" alt="" ><div class="wrap"><div class="hour">20 h · Le soleil se couche, il reviendra</div><h1>Zéro énergie renouvelable. Trois cents jours de soleil.</h1><p>Le pompage de l'eau pourrait fonctionner au soleil.</p></div></section><section class="ch c6 dark">
+  <div class="wrap">
+    <p class="lead">Aucune énergie renouvelable n'est produite sur place. Pourtant, les versants bien exposés au sud sont idéaux pour le photovoltaïque. L'usage le plus critique d'électricité est le pompage : quand il s'arrête, les habitants n'ont plus d'eau.</p>
+    <div class="scene" id="scene" aria-hidden="true">
+      <div class="orb"></div>
+      <p>Versants exposés au sud, 300 jours de soleil.</p>
+      <svg viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 200V120L60 96 120 112 190 70 250 94 330 52 400 86 470 40 560 84 640 60 720 100 800 74V200Z" fill="#241433"/><path d="M0 200V150L90 130 160 142 250 118 340 140 430 112 520 138 610 122 700 144 800 128V200Z" fill="#150c25"/></svg>
+    </div>
+    <div class="pv">
+      <div>
+        <h3>De quoi faire tourner la pompe ?</h3>
+        <p style="margin-top:12px">Pomper le débit de Dekhilet Toujane (4,5 L/s, soit environ 390 m³ par jour) demande de l'énergie. Faites varier la hauteur totale à vaincre.</p>
+        <div class="ctl"><label for="head">Hauteur totale de pompage <b id="headV"></b></label><input id="head" type="range" min="100" max="150" step="5" value="125"></div>
+        <p class="note">Formule de l'étude : E = ρ·g·V·H / η, avec un rendement de 0,5. Puissance crête : énergie divisée par (5,5 kWh/m² par jour d'ensoleillement × rapport de performance 0,75). Surface : ordre de grandeur, environ 6 m² par kWc.</p>
+      </div>
+      <div>
+        <div class="out">
+          <div><b id="kwh"></b><span>kWh par jour</span></div>
+          <div><b id="kwp"></b><span>kWc de panneaux</span></div>
+          <div><b id="m2"></b><span>m² environ</span></div>
+        </div>
+        <p class="note" style="margin-top:16px">Le pompage se concentre en journée et les réservoirs en altitude stockent déjà l'eau : peu ou pas de batterie. Le même raisonnement vaut pour Zemarten, où le photovoltaïque remplacerait le groupe diesel. Des panneaux sur les bâtiments publics et de petites éoliennes, placées sans abîmer le paysage du village, sont des compléments. La vitesse du vent atteindrait 10 m/s sur les crêtes exposées, à confirmer par des mesures.</p>
+      </div>
+    </div>
+    <div class="pager"><a class="pp" href="dechets.html" rel="prev"><small>← Page précédente</small><b>Déchets</b></a><a class="nx" href="avenir.html" rel="next"><small>Page suivante →</small><b>Avenir</b></a></div>
+  </div>
+</section>
+<script>
+(function(){
+  function pv(){var H=+$('#head').value,E=1000*9.81*390*H/.5/3.6e6,kwp=E/(5.5*.75);$('#headV').textContent=H+' m';$('#kwh').textContent=fmt(E,0);$('#kwp').textContent=fmt(kwp,0);$('#m2').textContent=fmt(Math.round(kwp*6.3/10)*10,0)}
+  $('#head').addEventListener('input',pv);pv();
+})();
+</script>
+</main><div class="kilim" aria-hidden="true"></div><footer class="site"><div class="wrap"><p>Toujane, vers un village durable : diagnostic eau, déchets et énergie d'un village amazigh de montagne (sud-est tunisien). Chaire UNESCO Eau, Déchets, Énergie pour les villes durables (Chaire EDE), INSAT / ENIT-LAMSIN, 2026.</p>© 2026 Toujane.ROUACHED MOHAMED AMINE  Tous droits réservés.<div class="fl"><a href="../index.html">Français · English</a><a href="#top">↑</a></div></div><div class="social-icons">
+    <a href="https://www.facebook.com/pages/Toujane,%20Qabis,%20Tunisia/108912012462351/" target="_blank">
+        <i class="fa-brands fa-facebook"></i>
+    </a>
+    <a href="https://www.instagram.com/" target="_blank">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=toujane" target="_blank">
+        <i class="fa-brands fa-youtube"></i>
+    </a>
+    <a href="https://www.whatsapp.com/" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <a href="https://www.tiktok.com/search?q=toujane&t=1795139040578" target="_blank">
+        <i class="fa-brands fa-tiktok"></i>
+    </a>
+</div></footer></body></html>
