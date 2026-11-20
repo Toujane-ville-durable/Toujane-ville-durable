@@ -22,7 +22,9 @@ a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* ---------- navigation ---------- */
-.nav{position:fixed;inset:0 0 auto 0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(180deg,rgba(10,14,36,.88),rgba(10,14,36,.72));backdrop-filter:blur(8px)}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(180deg,rgba(10,14,36,.88),rgba(10,14,36,.72));backdrop-filter:blur(8px);display: flex;
+overflow-x: auto;
+white-space: nowrap;}
 .bar{display:flex;align-items:center;gap:14px;padding-top:9px;padding-bottom:9px}
 .brand{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:.04em;color:#fff;text-decoration:none;display:flex;gap:8px;align-items:center;margin-right:auto;}
 .brand i{font-style:normal;color:var(--saffron);font-size:1.3rem ;display: flex;  flex-direction: column;}
