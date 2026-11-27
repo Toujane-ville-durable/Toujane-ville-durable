@@ -4,7 +4,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
   <div class="wrap">
     <div class="two">
       <div>
-        <p class="lead">Every morning, 12 agents collect door to door across the four sectors, with tractors and two 7 m³ trucks. Everything goes to the landfill 40 km away. Nothing is sorted, nothing is recovered: 100% is buried.</p>
+        <p class="lead">Every morning, 2 agents collect door to door across the four sectors, with tractors and two 7 m³ trucks. Everything goes to the landfill 40 km away. Nothing is sorted, nothing is recovered: 100% is buried.</p>
         <p>Local life is frugal, without overconsumption. But tourism growth could push waste volumes up.</p>
       </div>
       <div class="ph wide"><img src="../img/dusk.jpg" alt="The village and minaret in the evening light" data-par loading="lazy"></div>
@@ -12,7 +12,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
     <div class="facts" style="margin-top:50px">
       <div class="fact"><b class="num">15–20</b><span>tonnes a day (volumetric estimate for the delegation)</span></div>
-      <div class="fact"><b class="num" data-count="12" data-dec="0">12</b><span>collection agents</span></div>
+      <div class="fact"><b class="num" data-count="2" data-dec="0">2</b><span>collection agents</span></div>
       <div class="fact"><b class="num" data-count="40" data-dec="0">40</b><span>km to the landfill, 80 km round trip</span></div>
       <div class="fact"><b class="num" data-count="100" data-dec="0">100</b><span>% landfilled</span></div>
     </div>
@@ -38,7 +38,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 </section>
 <script>
 (function(){
-  var flowNow="<div><b>Door to door</b>every morning, 12 agents</div><div class='ar'>→</div><div><b>Tractors and 7 m³ trucks</b>a single stream</div><div class='ar'>→</div><div><b>Landfill 40 km away</b>100% buried</div>";
+  var flowNow="<div><b>Door to door</b>every morning, 2 agents</div><div class='ar'>→</div><div><b>Tractors and 7 m³ trucks</b>a single stream</div><div class='ar'>→</div><div><b>Landfill 40 km away</b>100% buried</div>";
   var flowNext="<div><b>Door to door</b>collection kept</div><div class='ar'>→</div><div><b>Transfer centre</b>pre-sorting into 3 streams</div><div class='ar'>→</div><div><b>Organic</b>to compost, for the orchards</div><div><b>Inorganic</b>sorting and recycling</div><div><b>Plastics</b>dedicated stream towards Gabès</div>";
   var wf=$('#wflow');function waste(n){$('#wNow').setAttribute('aria-pressed',n);$('#wNext').setAttribute('aria-pressed',!n);wf.innerHTML=n?flowNow:flowNext;wf.className='flow'+(n?'':' tomorrow')}
   $('#wNow').onclick=function(){waste(true)};$('#wNext').onclick=function(){waste(false)};waste(true);
