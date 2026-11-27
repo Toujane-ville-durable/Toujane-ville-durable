@@ -38,7 +38,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 </section>
 <script>
 (function(){
-  var flowNow="<div><b>Porte-à-porte</b>chaque matin, 12 agents</div><div class='ar'>→</div><div><b>Tracteurs et camions de 7 m³</b>un seul flux</div><div class='ar'>→</div><div><b>Décharge à 40 km</b>100 % enfoui</div>";
+  var flowNow="<div><b>Porte-à-porte</b>chaque matin, 2 agents</div><div class='ar'>→</div><div><b>Camion de 7 m³</b>un seul flux</div><div class='ar'>→</div><div><b>Décharge à 40 km</b>100 % enfoui</div>";
   var flowNext="<div><b>Porte-à-porte</b>collecte conservée</div><div class='ar'>→</div><div><b>Centre de transfert</b>pré-tri en 3 catégories</div><div class='ar'>→</div><div><b>Organique</b>vers le compost, pour les vergers</div><div><b>Inorganique</b>tri et recyclage</div><div><b>Plastiques</b>filière dédiée vers Gabès</div>";
   var wf=$('#wflow');function waste(n){$('#wNow').setAttribute('aria-pressed',n);$('#wNext').setAttribute('aria-pressed',!n);wf.innerHTML=n?flowNow:flowNext;wf.className='flow'+(n?'':' tomorrow')}
   $('#wNow').onclick=function(){waste(true)};$('#wNext').onclick=function(){waste(false)};waste(true);
